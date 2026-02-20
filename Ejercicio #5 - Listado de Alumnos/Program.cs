@@ -89,20 +89,13 @@
             List<Alumno> alumnosConApellidoFiltrado =
                 alumnos.Where(x => x.Apellido == filtroApellido).ToList();
 
-            if (!alumnosConApellidoFiltrado.Any())
-            {
-                Console.WriteLine($"No se han encontrado alumnos con el apellido: {filtroApellido}");
-            }
-            else
-            {
                 Console.WriteLine("\n");
                 Console.WriteLine($"FILTRO POR APELLIDO: {filtroApellido}\n");
                 foreach (var alumno in alumnosConApellidoFiltrado)
                 {
                     Console.WriteLine($"|Nombre: {alumno.Nombre} | Apellido: {alumno.Apellido} | Fecha Nacimiento: {alumno.FechaNacimiento.ToShortDateString()} | Nota: {alumno.Nota}\n");
                 }
-            }
-
+            
             // Filtro por fecha de nacimiento
             DateTime filtroFecha = new DateTime(2005, 3, 15);
             List<Alumno> alumnosConFiltroDeFecha =
